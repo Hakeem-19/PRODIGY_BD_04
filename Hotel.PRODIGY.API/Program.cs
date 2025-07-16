@@ -1,8 +1,14 @@
 
 using AutoMapper;
+using Hotel.PRODIGY.Core;
 using Hotel.PRODIGY.Core.Dtos.Auth;
 using Hotel.PRODIGY.Core.Entities.Identity;
 using Hotel.PRODIGY.Core.Mapping.Auth;
+using Hotel.PRODIGY.Core.Services.Contract;
+using Hotel.PRODIGY.Repository;
+using Hotel.PRODIGY.Repository.Data.Context;
+using Hotel.PRODIGY.Services.Users;
+using Microsoft.EntityFrameworkCore;
 
 namespace Hotel.PRODIGY.API
 {
@@ -18,8 +24,13 @@ namespace Hotel.PRODIGY.API
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
-            builder.Services.AddSingleton<User<Guid,UserDto>>();
+            builder.Services.AddDbContext<HotleIdentityDBContext>(Option =>
+            {
+                Option.UseSqlServer(builder.Configuration.GetConnectionString("Identity"));
+            });
 			builder.Services.AddAutoMapper(M => M.AddProfile(new AuthProfile()));
+            builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+            builder.Services.AddScoped<IUserServices, UserServices>();
 
 			var app = builder.Build();
 
