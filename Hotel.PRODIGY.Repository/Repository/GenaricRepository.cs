@@ -12,9 +12,9 @@ namespace Hotel.PRODIGY.Repository.Repository
 {
 	public class GenaricRepository<T, TK> : IGenaricRepository<T, TK> where T : BaseEntity<TK>
 	{
-		private readonly HotleIdentityDBContext _dBContext;
+		private readonly HotelDBContext _dBContext;
 
-		public GenaricRepository(HotleIdentityDBContext dBContext)
+		public GenaricRepository(HotelDBContext dBContext)
 		{
 			_dBContext = dBContext;
 		}

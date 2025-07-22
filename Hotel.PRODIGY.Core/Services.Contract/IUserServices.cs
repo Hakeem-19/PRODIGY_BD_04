@@ -10,11 +10,9 @@ namespace Hotel.PRODIGY.Core.Services.Contract
 {
 	public  interface IUserServices
 	{
-		Task<IEnumerable<User>> GetAllUsers();
-		Task<User> GetUserById(Guid id);
-		Task<User> AddUserAsync(User user);
-		Task<User> UpdateUserAsync(User user);
-		Task DeleteUserAsync(User user);
+		Task<UserDto> LoginAsync(LoginDto login);
+		Task<string> RegisterAsync(RegisterDto registerDto);
+		Task<bool> CheckEmailAsync(string email);
 
 	}
 }

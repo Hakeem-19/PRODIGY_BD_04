@@ -13,9 +13,7 @@ namespace Hotel.PRODIGY.Core.Mapping.Auth
 	{
 	    public	AuthProfile()
 		{
-			CreateMap<UserDto,User>()
-				.ForMember(dest => dest.Id , option =>
-				option.MapFrom((src , dest)=> dest.Id != Guid.Empty ? dest.Id : dest.Id = new Guid() ));
+			
 			CreateMap<User, UserDto>();
 				
 		}

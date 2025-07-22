@@ -13,7 +13,7 @@ namespace Hotel.PRODIGY.Core.Dtos.Auth
 	{
 
 		[MinLength(4)]
-		public string Name { get; set; }
+		public string DisplayName { get; set; }
 
 		[Required(ErrorMessage ="Email is Required")]
 		[EmailAddress]
@@ -22,6 +22,7 @@ namespace Hotel.PRODIGY.Core.Dtos.Auth
 		[Required(ErrorMessage ="Age is required")]
 		[Range(18,100)]
 		public int Age { get; set; }
-		
+		public string Token { get; set; }	
+
 	}
 }

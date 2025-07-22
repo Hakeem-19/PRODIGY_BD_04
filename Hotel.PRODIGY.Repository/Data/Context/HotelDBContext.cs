@@ -1,4 +1,5 @@
 ﻿using Hotel.PRODIGY.Core.Entities.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -8,12 +9,12 @@ using System.Threading.Tasks;
 
 namespace Hotel.PRODIGY.Repository.Data.Context
 {
-	public class HotleIdentityDBContext :DbContext
+	public class HotelDBContext :IdentityDbContext<User>
 	{
-	  public HotleIdentityDBContext(DbContextOptions<HotleIdentityDBContext> options ) : base(options)
+	  public HotelDBContext(DbContextOptions<HotelDBContext> options ) : base(options)
 	  {
 	  
 	  }
-		DbSet<User> Users { get; set; }
+		
 	}
 }

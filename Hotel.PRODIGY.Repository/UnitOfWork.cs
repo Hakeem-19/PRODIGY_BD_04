@@ -14,9 +14,9 @@ namespace Hotel.PRODIGY.Repository
 {
 	public class UnitOfWork : IUnitOfWork
 	{
-		private readonly HotleIdentityDBContext _dBContext;
+		private readonly HotelDBContext _dBContext;
 		private readonly Hashtable repositories;
-		public UnitOfWork(HotleIdentityDBContext dBContext)
+		public UnitOfWork(HotelDBContext dBContext)
 		{
 			_dBContext = dBContext;
 			repositories = new Hashtable();
